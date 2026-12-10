@@ -7,8 +7,8 @@
   <meta name="description" content="サブ口座の残高、決済損益、損益率の推移を掲載しています。">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://api.github.com; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <title>サブ口座の運用実績</title>
-  <link rel="stylesheet" href="./style.css?v=20261211-mobile3">
-  <script src="./dashboard.js?v=20261211-mobile3" defer></script>
+  <link rel="stylesheet" href="./style.css?v=20261211-mobile4">
+  <script src="./dashboard.js?v=20261211-mobile4" defer></script>
 </head>
 <body>
   <header class="page-header">
@@ -20,9 +20,11 @@
   <main class="wrap">
     <section aria-label="口座の状況" class="cards">
       <article class="card balance"><h2>残高</h2><strong id="balance">—</strong></article>
-      <article class="card"><h2>累計決済損益</h2><strong id="realized">—</strong></article>
+      <article class="card"><h2>含み損益</h2><strong id="floating">—</strong></article>
       <article class="card"><h2>本日の決済損益</h2><strong id="market-realized">—</strong><small id="market-start"></small></article>
+      <article class="card"><h2>累計決済損益</h2><strong id="realized">—</strong></article>
       <article class="card"><h2>損益率</h2><strong id="return-pct">—</strong><small>入出金の影響を除く</small></article>
+      <article class="card"><h2>年利</h2><strong id="annual-pct">—</strong><small id="annual-note"></small></article>
     </section>
     <section class="panel" aria-labelledby="growth-title">
       <h2 id="growth-title">損益率の推移</h2>

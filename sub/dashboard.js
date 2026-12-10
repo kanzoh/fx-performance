@@ -3,6 +3,7 @@
 const api = "https://api.github.com/repos/kanzoh/fx-performance/contents/sub-stats.json?ref=live";
 const num = new Intl.NumberFormat("ja-JP", { maximumFractionDigits: 2 });
 const pct = new Intl.NumberFormat("ja-JP", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const annualPct = new Intl.NumberFormat("ja-JP", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const get = id => document.getElementById(id);
 let current = null;
 let loading = false;
@@ -69,9 +70,14 @@ function render(data) {
   current = data;
   get("updated").textContent = "データ反映 " + data.updated_jst.slice(0, 16).replace("T", " ") + "（日本時間）";
   setValue(get("balance"), num.format(data.balance) + "円");
+  setValue(get("floating"), Number.isFinite(data.floating) ? signed(data.floating, num, "円") : "—", data.floating);
   setValue(get("realized"), signed(data.realized, num, "円"), data.realized);
   setValue(get("market-realized"), signed(data.market_realized, num, "円"), data.market_realized);
   setValue(get("return-pct"), signed(data.return_pct, pct, "%"), data.return_pct);
+  const hasAnnual = Number.isFinite(data.annual_pct);
+  setValue(get("annual-pct"), hasAnnual ? signed(data.annual_pct, annualPct, "%") : "—", data.annual_pct);
+  get("annual-note").textContent = !hasAnnual ? "集計中"
+    : data.annual_days > 0 && data.annual_days < 365 ? data.annual_days + "日分を年換算" : "";
   get("market-start").textContent = data.market_start_jst.slice(5, 16).replace("-", "/").replace("T", " ") + " から";
   const rows = data.months.map(month => {
     const row = document.createElement("tr");

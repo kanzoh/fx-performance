@@ -8,7 +8,7 @@ h1,h2,p{margin:0}
 h1{font-size:clamp(1.35rem,4vw,2rem);font-weight:800}
 #updated{font-size:.85rem;color:#f8e8ed}
 main.wrap{padding-block:24px 40px}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .card,.panel{background:var(--surface);border:1px solid var(--border);border-radius:12px}
 .card{padding:14px 16px;min-height:92px}
 .balance{background:#fff8fa;border-color:#d7a9b6}
