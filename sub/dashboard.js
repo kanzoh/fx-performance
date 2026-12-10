@@ -72,15 +72,12 @@ function render(data) {
   setValue(get("realized"), signed(data.realized, num, "円"), data.realized);
   setValue(get("market-realized"), signed(data.market_realized, num, "円"), data.market_realized);
   setValue(get("return-pct"), signed(data.return_pct, pct, "%"), data.return_pct);
-  setValue(get("drawdown"), pct.format(data.max_dd_pct) + "%");
-  setValue(get("trades"), num.format(data.trades) + "件");
   get("market-start").textContent = data.market_start_jst.slice(5, 16).replace("-", "/").replace("T", " ") + " から";
   const rows = data.months.map(month => {
     const row = document.createElement("tr");
     setValue(row.insertCell(), month.month.replace("-", "/"));
     setValue(row.insertCell(), signed(month.realized, num, "円"), month.realized);
     setValue(row.insertCell(), signed(month.return_pct, pct, "%"), month.return_pct);
-    setValue(row.insertCell(), num.format(month.trades) + "件");
     return row;
   });
   get("months").replaceChildren(...rows);
