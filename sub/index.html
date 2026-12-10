@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="サブ口座の残高、決済損益、損益率の推移を掲載しています。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://api.github.com; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>サブ口座の運用実績</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./dashboard.js" defer></script>
+</head>
+<body>
+  <header class="page-header">
+    <div class="wrap heading">
+      <h1>サブ口座の運用実績</h1>
+      <p id="updated" role="status">データを読み込み中</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section aria-label="口座の状況" class="cards">
+      <article class="card balance"><h2>残高</h2><strong id="balance">—</strong></article>
+      <article class="card"><h2>累計決済損益</h2><strong id="realized">—</strong></article>
+      <article class="card"><h2>市場営業日の決済損益</h2><strong id="market-realized">—</strong><small id="market-start"></small></article>
+      <article class="card"><h2>損益率</h2><strong id="return-pct">—</strong><small>入出金の影響を除く</small></article>
+      <article class="card"><h2>最大ドローダウン</h2><strong id="drawdown">—</strong></article>
+      <article class="card"><h2>累計決済件数</h2><strong id="trades">—</strong></article>
+    </section>
+    <section class="panel" aria-labelledby="growth-title">
+      <h2 id="growth-title">損益率の推移</h2>
+      <p id="growth-empty" class="empty">データを読み込み中</p>
+      <canvas id="growth" role="img" aria-label="市場営業日ごとの累積損益率の推移" hidden></canvas>
+    </section>
+    <section class="panel" aria-labelledby="months-title">
+      <h2 id="months-title">月ごとの成績</h2>
+      <table>
+        <thead><tr><th scope="col">月</th><th scope="col">決済損益</th><th scope="col">損益率</th><th scope="col">決済件数</th></tr></thead>
+        <tbody id="months"><tr><td colspan="4" class="empty">データを読み込み中</td></tr></tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

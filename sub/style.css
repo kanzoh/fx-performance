@@ -1,0 +1,30 @@
+:root{color-scheme:light;--ink:#252534;--muted:#59586a;--surface:#fff;--border:#e3dce1;--blue:#1d4ed8;--red:#a62b3f;--accent:#84344a;--ruby:#60263d}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#f8f4f6;color:var(--ink);font-family:"Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI",Meiryo,sans-serif;line-height:1.5}
+.wrap{width:min(1060px,calc(100% - 40px));margin-inline:auto}
+.page-header{background:linear-gradient(110deg,#482039,#793247);color:#fff;border-bottom:4px solid #ce8c99}
+.heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px 22px;flex-wrap:wrap;padding-block:22px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(1.35rem,4vw,2rem);font-weight:800}
+#updated{font-size:.85rem;color:#f8e8ed}
+main.wrap{padding-block:24px 40px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card,.panel{background:var(--surface);border:1px solid var(--border);border-radius:12px}
+.card{padding:14px 16px;min-height:92px}
+.balance{background:#fff8fa;border-color:#d7a9b6}
+.card h2{font-size:.89rem;color:var(--muted)}
+.card strong{display:block;font-size:clamp(1.17rem,3.3vw,1.78rem);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.card small{display:block;font-size:.77rem;color:var(--muted)}
+.panel{margin-top:16px;padding:16px 18px}
+.panel h2{font-size:1.1rem;color:var(--ruby);margin-bottom:10px}
+canvas{display:block;width:100%;height:216px}
+[hidden]{display:none!important}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.93rem}
+th,td{padding:9px 8px;border-bottom:1px solid var(--border);text-align:right}
+th{background:#f7edf0;color:#623548}
+th:first-child,td:first-child{text-align:left}
+tbody tr:last-child td{border-bottom:0}
+.empty{padding:13px 0;color:var(--muted)}
+.positive{color:var(--blue)}
+.negative{color:var(--red)}
+@media(max-width:650px){.wrap{width:calc(100% - 20px)}.heading{padding-block:16px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{padding:10px;min-height:78px}.panel{padding:12px}canvas{height:172px}th,td{padding-inline:3px;font-size:.8rem}}

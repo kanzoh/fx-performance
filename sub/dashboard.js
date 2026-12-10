@@ -1,0 +1,113 @@
+"use strict";
+
+const api = "https://api.github.com/repos/kanzoh/fx-performance/contents/sub-stats.json?ref=live";
+const num = new Intl.NumberFormat("ja-JP", { maximumFractionDigits: 2 });
+const pct = new Intl.NumberFormat("ja-JP", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const get = id => document.getElementById(id);
+let current = null;
+let loading = false;
+
+function signed(value, formatter, unit) {
+  return (value > 0 ? "+" : "") + formatter.format(value) + unit;
+}
+
+function setValue(element, text, sign = 0) {
+  element.textContent = text;
+  element.classList.toggle("positive", sign > 0);
+  element.classList.toggle("negative", sign < 0);
+}
+
+function chart() {
+  const canvas = get("growth");
+  const empty = get("growth-empty");
+  const points = current.growth;
+  canvas.hidden = current.trades === 0 || points.length < 2;
+  empty.hidden = !canvas.hidden;
+  if (canvas.hidden) {
+    empty.textContent = "決済の記録がたまると推移を表示します。";
+    return;
+  }
+
+  const ratio = window.devicePixelRatio || 1;
+  const { width, height } = canvas.getBoundingClientRect();
+  canvas.width = Math.round(width * ratio);
+  canvas.height = Math.round(height * ratio);
+  const context = canvas.getContext("2d");
+  context.scale(ratio, ratio);
+  const values = points.map(point => point.pct);
+  const highest = Math.max(0, ...values);
+  const lowest = Math.min(0, ...values);
+  const left = 58, right = width - 13, top = 14, bottom = height - 25;
+  const x = index => left + index / (values.length - 1) * (right - left);
+  const y = value => lowest === highest ? (top + bottom) / 2 : bottom - (value - lowest) / (highest - lowest) * (bottom - top);
+  context.font = '12px "Yu Gothic UI", Meiryo, sans-serif';
+  context.fillStyle = "#59586a";
+  context.setLineDash([3, 4]);
+  context.strokeStyle = "#a7b3c2";
+  context.beginPath();
+  context.moveTo(left, y(0));
+  context.lineTo(right, y(0));
+  context.stroke();
+  context.setLineDash([]);
+  context.fillText("0%", 3, y(0) + 3);
+  context.fillText(points[0].day.slice(5).replace("-", "/"), left, height - 4);
+  context.textAlign = "right";
+  context.fillText(points.at(-1).day.slice(5).replace("-", "/"), right, height - 4);
+  const last = values.at(-1);
+  if (Math.abs(y(last) - y(0)) > 16) context.fillText(signed(last, pct, "%"), left - 7, y(last) + 3);
+  context.strokeStyle = last < 0 ? "#a62b3f" : "#1d4ed8";
+  context.lineWidth = 2;
+  context.lineJoin = "round";
+  context.beginPath();
+  values.forEach((value, index) => index ? context.lineTo(x(index), y(value)) : context.moveTo(x(index), y(value)));
+  context.stroke();
+}
+
+function render(data) {
+  current = data;
+  get("updated").textContent = "データ反映 " + data.updated_jst.slice(0, 16).replace("T", " ") + "（日本時間）";
+  setValue(get("balance"), num.format(data.balance) + "円");
+  setValue(get("realized"), signed(data.realized, num, "円"), data.realized);
+  setValue(get("market-realized"), signed(data.market_realized, num, "円"), data.market_realized);
+  setValue(get("return-pct"), signed(data.return_pct, pct, "%"), data.return_pct);
+  setValue(get("drawdown"), pct.format(data.max_dd_pct) + "%");
+  setValue(get("trades"), num.format(data.trades) + "件");
+  get("market-start").textContent = data.market_start_jst.slice(5, 16).replace("-", "/").replace("T", " ") + " から";
+  const rows = data.months.map(month => {
+    const row = document.createElement("tr");
+    setValue(row.insertCell(), month.month.replace("-", "/"));
+    setValue(row.insertCell(), signed(month.realized, num, "円"), month.realized);
+    setValue(row.insertCell(), signed(month.return_pct, pct, "%"), month.return_pct);
+    setValue(row.insertCell(), num.format(month.trades) + "件");
+    return row;
+  });
+  get("months").replaceChildren(...rows);
+  chart();
+}
+
+async function refresh() {
+  if (loading || document.hidden) return;
+  loading = true;
+  try {
+    const response = await fetch(api, { cache: "no-cache", headers: { Accept: "application/vnd.github.raw+json" } });
+    if (!response.ok) throw new Error("Data unavailable");
+    const data = await response.json();
+    if (data.version !== 1 || !data.updated_jst) throw new Error("Unexpected data format");
+    render(data);
+  } catch {
+    if (!current) {
+      get("updated").textContent = "データを取得できませんでした";
+      get("growth-empty").textContent = "次の更新をお待ちください。";
+      get("months").querySelector("td").textContent = "データを取得できませんでした。";
+    } else {
+      get("updated").textContent = "前回取得 " + current.updated_jst.slice(0, 16).replace("T", " ") + "（日本時間）";
+    }
+  } finally {
+    loading = false;
+  }
+}
+
+window.addEventListener("resize", () => { if (current) chart(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+setInterval(refresh, 60_000);
+refresh();
