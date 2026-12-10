@@ -1128,9 +1128,9 @@ function heatTable(monthly,yearly,partial,partialYears){
     h+="<td class='tot "+cls(yt)+"'>"+(yt===null?"—":pct(yt,2)+ys2)+"</td></tr>";});
   return h+"</tbody>";
 }
-/* いまの 1 回のリスク%（バックテストと同じ値。古い stats.json の risk_now より優先） */
+/* 比較の換算に使うバックテスト基準のリスク% */
 function riskNow(r){return (r&&r.bt&&r.bt.risk)||(D.bt_pf&&D.bt_pf.risk)||(r&&r.cmp&&r.cmp.risk_now)||null;}
-/* 同じ回数のバックテストの中央（band の 50% 点）と実運用の差。% はいまのリスクで換算 */
+/* 同じ回数のバックテストの中央（band の 50% 点）と実運用の差。% は比較用のリスクで換算 */
 function cmpMed(c,k){if(!c||!c.n||!c.band||!c.band[c.n-1]||!k)return null;var m=c.band[c.n-1][3];
   return {med:Math.round(m*k*100)/100,live:Math.round(c.total_r*k*100)/100,diff:Math.round((c.total_r-m)*k*100)/100};}
 function renderCompare(r){
@@ -1147,7 +1147,7 @@ function renderCompare(r){
   $("cmp-legend").innerHTML="<span><i style='background:var(--ink);height:3px'></i>実運用（"+c.n+" 回・"+pct(c.total_r*k,2)+"）</span>"+
     "<span><i style='background:var(--up-mid)'></i>よくある範囲（50%）</span><span><i style='background:var(--up-soft)'></i>ほぼ収まる範囲（90%）</span>"+
     "<span><i style='background:none;border-top:2px dashed var(--up);height:0'></i>中央</span>";
-  $("cmp-note").textContent="実運用の損益を当時の 1 回のリスク%で割って R に直し、いまのリスク "+k+"% で % に換算（目安）。中央は同じ回数のバックテストの真ん中の結果。帯はバックテストで同じ回数だけ続けて取引した結果のすべての組み合わせから。";
+  $("cmp-note").textContent="実運用の損益を当時の 1 回のリスク%で割って R に直し、バックテストの基準リスク "+k+"% で % に換算（目安）。中央は同じ回数のバックテストの真ん中の結果。帯はバックテストで同じ回数だけ続けて取引した結果のすべての組み合わせから。";
 }
 function renderDetail(){
   var r=null;E.forEach(function(x){if(String(x.id)===String(detailId))r=x;});
@@ -1235,7 +1235,7 @@ var RK_METRICS={
   live:[
     {k:"contrib",l:"寄与",d:"その EA の取引の損益率の合計（口座全体への貢献）",get:function(r){return r.n?r.contrib:null;},fmt:function(v){return pct(v);},signed:true},
     {k:"net",l:"損益率",d:"その EA の取引を複利で積んだ値",get:function(r){return r.live?r.live.net_pct:null;},fmt:function(v){return pct(v);},signed:true},
-    {k:"cmpmed",l:"バックテストの中央との差",d:"同じ回数のバックテストの真ん中の結果より、実運用が何 % 上か下か（いまのリスクで換算）",get:function(r){if(!r.cmp||r.cmp.verdict==="few")return null;var x=cmpMed(r.cmp,riskNow(r));return x?x.diff:null;},fmt:function(v){return "中央より "+pct(v);},signed:true},
+    {k:"cmpmed",l:"バックテストの中央との差",d:"同じ回数のバックテストの真ん中の結果より、実運用が何 % 上か下か（バックテストの基準リスクで換算）",get:function(r){if(!r.cmp||r.cmp.verdict==="few")return null;var x=cmpMed(r.cmp,riskNow(r));return x?x.diff:null;},fmt:function(v){return "中央より "+pct(v);},signed:true},
     {k:"cmp",l:"バックテストどおり度",d:"同じ回数のバックテストの中で、下から何 % の位置か（50% が平均的・高いほど上振れ）",get:function(r){return r.cmp&&r.cmp.verdict!=="few"?r.cmp.rank:null;},fmt:function(v){return "下から "+v+"%";},max:100},
     {k:"pf",l:"PF",d:"利益の合計 ÷ 損失の合計。負けなしは一番上",get:function(r){return !r.n?null:(r.pf===null?(r.win>=100?999:null):r.pf);},fmt:function(v){return v>=999?"負けなし":v.toFixed(2);}},
     {k:"win",l:"勝率",d:"利益で終わった取引の割合",get:function(r){return r.n?r.win:null;},fmt:function(v){return v.toFixed(1)+"%";},max:100},
