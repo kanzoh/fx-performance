@@ -37,10 +37,13 @@ function chart() {
   const values = points.map(point => point.pct);
   const highest = Math.max(0, ...values);
   const lowest = Math.min(0, ...values);
-  const left = 58, right = width - 13, top = 14, bottom = height - 25;
+  const last = values.at(-1);
+  const rateLabel = signed(last, pct, "%");
+  context.font = '12px "Yu Gothic UI", Meiryo, sans-serif';
+  const left = Math.max(42, Math.ceil(context.measureText(rateLabel).width) + 10);
+  const right = width - 13, top = 14, bottom = height - 25;
   const x = index => left + index / (values.length - 1) * (right - left);
   const y = value => lowest === highest ? (top + bottom) / 2 : bottom - (value - lowest) / (highest - lowest) * (bottom - top);
-  context.font = '12px "Yu Gothic UI", Meiryo, sans-serif';
   context.fillStyle = "#59586a";
   context.setLineDash([3, 4]);
   context.strokeStyle = "#a7b3c2";
@@ -53,8 +56,7 @@ function chart() {
   context.fillText(points[0].day.slice(5).replace("-", "/"), left, height - 4);
   context.textAlign = "right";
   context.fillText(points.at(-1).day.slice(5).replace("-", "/"), right, height - 4);
-  const last = values.at(-1);
-  if (Math.abs(y(last) - y(0)) > 16) context.fillText(signed(last, pct, "%"), left - 7, y(last) + 3);
+  if (Math.abs(y(last) - y(0)) > 16) context.fillText(rateLabel, left - 7, y(last) + 3);
   context.strokeStyle = last < 0 ? "#a62b3f" : "#1d4ed8";
   context.lineWidth = 2;
   context.lineJoin = "round";

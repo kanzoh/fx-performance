@@ -27,4 +27,26 @@ tbody tr:last-child td{border-bottom:0}
 .empty{padding:13px 0;color:var(--muted)}
 .positive{color:var(--blue)}
 .negative{color:var(--red)}
-@media(max-width:650px){.wrap{width:calc(100% - 20px)}.heading{padding-block:16px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{padding:10px;min-height:78px}.panel{padding:12px}canvas{height:172px}th,td{padding-inline:3px;font-size:.8rem}}
+@media (max-width:650px){
+  .wrap{width:calc(100% - 24px)}
+  .heading{display:grid;gap:4px;padding-block:14px}
+  #updated{font-size:.8rem}
+  main.wrap{padding-block:14px 28px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .card{padding:10px;min-height:80px}
+  .card h2{font-size:.84rem;line-height:1.35}
+  .card strong{font-size:clamp(1.4rem,5.8vw,1.8rem);line-height:1.18;margin-block:4px}
+  .balance strong{font-size:clamp(1.55rem,7vw,1.95rem)}
+  .card small{font-size:.76rem;line-height:1.35}
+  .panel{padding:12px;margin-top:12px}
+  canvas{height:192px}
+  table{table-layout:fixed;font-size:.85rem}
+  th,td{padding:9px 4px}
+  th{font-size:.75rem;white-space:nowrap}
+  th:nth-child(2){width:30%}
+  td{overflow-wrap:anywhere}
+  td:first-child{white-space:nowrap}
+}
+@media (max-width:350px){
+  .market-label{display:block}
+}

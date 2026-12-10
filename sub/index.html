@@ -7,8 +7,8 @@
   <meta name="description" content="サブ口座の残高、決済損益、損益率の推移を掲載しています。">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://api.github.com; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <title>サブ口座の運用実績</title>
-  <link rel="stylesheet" href="./style.css">
-  <script src="./dashboard.js" defer></script>
+  <link rel="stylesheet" href="./style.css?v=20261211-mobile">
+  <script src="./dashboard.js?v=20261211-mobile" defer></script>
 </head>
 <body>
   <header class="page-header">
@@ -21,7 +21,7 @@
     <section aria-label="口座の状況" class="cards">
       <article class="card balance"><h2>残高</h2><strong id="balance">—</strong></article>
       <article class="card"><h2>累計決済損益</h2><strong id="realized">—</strong></article>
-      <article class="card"><h2>市場営業日の決済損益</h2><strong id="market-realized">—</strong><small id="market-start"></small></article>
+      <article class="card"><h2><span class="market-label">市場営業日の</span>決済損益</h2><strong id="market-realized">—</strong><small id="market-start"></small></article>
       <article class="card"><h2>損益率</h2><strong id="return-pct">—</strong><small>入出金の影響を除く</small></article>
       <article class="card"><h2>最大ドローダウン</h2><strong id="drawdown">—</strong></article>
       <article class="card"><h2>累計決済件数</h2><strong id="trades">—</strong></article>
