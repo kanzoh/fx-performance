@@ -7,6 +7,22 @@ const annualPct = new Intl.NumberFormat("ja-JP", { minimumFractionDigits: 1, max
 const get = id => document.getElementById(id);
 let current = null;
 let loading = false;
+let unit = "day";
+
+// 日ごとの累積損益率（市場営業日）を、選んだ区切りの終わりの値にまとめる。始まりの 0% を先頭に置く。
+function seriesFor(points) {
+  const keyOf = day => {
+    if (unit === "day") return day;
+    if (unit === "month") return day.slice(0, 7);
+    if (unit === "year") return day.slice(0, 4);
+    const date = new Date(day + "T00:00:00Z");
+    date.setUTCDate(date.getUTCDate() - (date.getUTCDay() + 6) % 7);
+    return date.toISOString().slice(0, 10);
+  };
+  const ends = new Map();
+  points.forEach(point => ends.set(keyOf(point.day), point));
+  return [{ day: "開始", pct: 0 }, ...ends.values()];
+}
 
 function signed(value, formatter, unit) {
   return (value > 0 ? "+" : "") + formatter.format(value) + unit;
@@ -21,7 +37,7 @@ function setValue(element, text, sign = 0) {
 function chart() {
   const canvas = get("growth");
   const empty = get("growth-empty");
-  const points = current.growth;
+  const points = seriesFor(current.growth);
   canvas.hidden = current.trades === 0 || points.length < 2;
   empty.hidden = !canvas.hidden;
   if (canvas.hidden) {
@@ -54,9 +70,10 @@ function chart() {
   context.stroke();
   context.setLineDash([]);
   context.fillText("0%", 3, y(0) + 3);
-  context.fillText(points[0].day.slice(5).replace("-", "/"), left, height - 4);
+  const label = day => day === "開始" ? day : unit === "year" ? day.slice(0, 4) + "年" : unit === "month" ? day.slice(0, 7).replace("-", "/") : day.slice(5).replace("-", "/");
+  context.fillText(label(points[0].day), left, height - 4);
   context.textAlign = "right";
-  context.fillText(points.at(-1).day.slice(5).replace("-", "/"), right, height - 4);
+  context.fillText(label(points.at(-1).day), right, height - 4);
   if (Math.abs(y(last) - y(0)) > 16) context.fillText(rateLabel, left - 7, y(last) + 3);
   context.strokeStyle = last < 0 ? "#a62b3f" : "#1d4ed8";
   context.lineWidth = 2;
@@ -70,6 +87,7 @@ function render(data) {
   current = data;
   get("updated").textContent = "データ反映 " + data.updated_jst.slice(0, 16).replace("T", " ") + "（日本時間）";
   setValue(get("balance"), num.format(data.balance) + "円");
+  setValue(get("equity"), Number.isFinite(data.equity) ? num.format(data.equity) + "円" : "—");
   setValue(get("floating"), Number.isFinite(data.floating) ? signed(data.floating, num, "円") : "—", data.floating);
   setValue(get("realized"), signed(data.realized, num, "円"), data.realized);
   setValue(get("market-realized"), signed(data.market_realized, num, "円"), data.market_realized);
@@ -78,6 +96,10 @@ function render(data) {
   setValue(get("annual-pct"), hasAnnual ? signed(data.annual_pct, annualPct, "%") : "—", data.annual_pct);
   get("annual-note").textContent = !hasAnnual ? "集計中"
     : data.annual_days > 0 && data.annual_days < 365 ? data.annual_days + "日分を年換算" : "";
+  const thisMonth = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit" }).format(new Date());
+  const monthRow = data.months.find(month => month.month === thisMonth);
+  const monthPct = monthRow ? monthRow.return_pct : 0;
+  setValue(get("month-pct"), signed(monthPct, pct, "%"), monthPct);
   get("market-start").textContent = data.market_start_jst.slice(5, 16).replace("-", "/").replace("T", " ") + " から";
   const rows = data.months.map(month => {
     const row = document.createElement("tr");
@@ -112,6 +134,11 @@ async function refresh() {
   }
 }
 
+document.querySelectorAll(".range button").forEach(button => button.addEventListener("click", () => {
+  unit = button.dataset.unit;
+  document.querySelectorAll(".range button").forEach(other => other.setAttribute("aria-pressed", String(other === button)));
+  if (current) chart();
+}));
 window.addEventListener("resize", () => { if (current) chart(); });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
 setInterval(refresh, 60_000);

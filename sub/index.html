@@ -7,8 +7,8 @@
   <meta name="description" content="サブ口座の残高、決済損益、損益率の推移を掲載しています。">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://api.github.com; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <title>サブ口座の運用実績</title>
-  <link rel="stylesheet" href="./style.css?v=20261211-mobile4">
-  <script src="./dashboard.js?v=20261211-mobile4" defer></script>
+  <link rel="stylesheet" href="./style.css?v=20261215-equity">
+  <script src="./dashboard.js?v=20261215-equity" defer></script>
 </head>
 <body>
   <header class="page-header">
@@ -20,16 +20,26 @@
   <main class="wrap">
     <section aria-label="口座の状況" class="cards">
       <article class="card balance"><h2>残高</h2><strong id="balance">—</strong></article>
+      <article class="card"><h2>有効額</h2><strong id="equity">—</strong><small>残高＋含み損益</small></article>
       <article class="card"><h2>含み損益</h2><strong id="floating">—</strong></article>
       <article class="card"><h2>本日の決済損益</h2><strong id="market-realized">—</strong><small id="market-start"></small></article>
+      <article class="card"><h2>今月の損益率</h2><strong id="month-pct">—</strong><small id="month-note">決済分・入出金の影響を除く</small></article>
       <article class="card"><h2>累計決済損益</h2><strong id="realized">—</strong></article>
       <article class="card"><h2>損益率</h2><strong id="return-pct">—</strong><small>入出金の影響を除く</small></article>
       <article class="card"><h2>年利</h2><strong id="annual-pct">—</strong><small id="annual-note"></small></article>
     </section>
     <section class="panel" aria-labelledby="growth-title">
-      <h2 id="growth-title">損益率の推移</h2>
+      <div class="panel-head">
+        <h2 id="growth-title">損益率の推移</h2>
+        <div class="range" role="group" aria-label="グラフの区切り">
+          <button type="button" data-unit="day" aria-pressed="true">日</button>
+          <button type="button" data-unit="week" aria-pressed="false">週</button>
+          <button type="button" data-unit="month" aria-pressed="false">月</button>
+          <button type="button" data-unit="year" aria-pressed="false">年</button>
+        </div>
+      </div>
       <p id="growth-empty" class="empty">データを読み込み中</p>
-      <canvas id="growth" role="img" aria-label="市場営業日ごとの累積損益率の推移" hidden></canvas>
+      <canvas id="growth" role="img" aria-label="累積損益率の推移" hidden></canvas>
     </section>
     <section class="panel" aria-labelledby="months-title">
       <h2 id="months-title">月ごとの成績</h2>
