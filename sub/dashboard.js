@@ -75,6 +75,14 @@ function chart() {
   context.textAlign = "right";
   context.fillText(label(points.at(-1).day), right, height - 4);
   if (Math.abs(y(last) - y(0)) > 16) context.fillText(rateLabel, left - 7, y(last) + 3);
+  // トップと同じく、線と 0% のあいだを線の色の薄い色で塗る
+  context.fillStyle = last < 0 ? "rgba(166,43,63,.14)" : "rgba(29,78,216,.12)";
+  context.beginPath();
+  context.moveTo(x(0), y(0));
+  values.forEach((value, index) => context.lineTo(x(index), y(value)));
+  context.lineTo(x(values.length - 1), y(0));
+  context.closePath();
+  context.fill();
   context.strokeStyle = last < 0 ? "#a62b3f" : "#1d4ed8";
   context.lineWidth = 2;
   context.lineJoin = "round";
