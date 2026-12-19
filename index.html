@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>FX 自作EAポートフォリオ 運用実績</title>
-<meta name="description" content="自作の FX 自動売買プログラム（EA）で運用しているリアル口座の実績。現在の運用 +6.5%・今の顔ぶれ +98.5%・口座全体 +5.9%（2026-12-19 まで・随時更新）">
+<meta name="description" content="自作の FX 自動売買プログラム（EA）で運用しているリアル口座の実績。現在の運用 +6.5%・現一軍の全取引 +98.5%・今までの全取引 +5.9%（2026-12-19 まで・随時更新）">
 <meta property="og:type" content="website">
 <meta property="og:title" content="FX 自作EAポートフォリオ 運用実績">
-<meta property="og:description" content="自作の FX 自動売買プログラム（EA）で運用しているリアル口座の実績。現在の運用 +6.5%・今の顔ぶれ +98.5%・口座全体 +5.9%（2026-12-19 まで・随時更新）">
+<meta property="og:description" content="自作の FX 自動売買プログラム（EA）で運用しているリアル口座の実績。現在の運用 +6.5%・現一軍の全取引 +98.5%・今までの全取引 +5.9%（2026-12-19 まで・随時更新）">
 <meta property="og:url" content="https://kanzoh.github.io/fx-performance/">
 <meta property="og:image" content="https://kanzoh.github.io/fx-performance/og.png?v=2026-12-18T1344">
 <meta name="twitter:card" content="summary_large_image">
@@ -406,7 +406,7 @@ dl.terms dd{margin:0;color:var(--ink2)}
 
 <!-- ================= ポートフォリオ全体 ================= -->
 <div id="view-portfolio" role="tabpanel" aria-labelledby="tab-portfolio">
-<details class="hx-bar" data-hx="portfolio" open><summary>このページでできること</summary><ul><li>「現在の運用／今の顔ぶれ／今まで全部／バックテスト」で、集計の範囲を切り替えます。</li><li>グラフの「日／週／月／年」で、点の間隔を切り替えます。</li><li>グラフや棒にマウスを当てる（スマホは指でなぞる・触れる）と、その時点の値が出ます。</li><li>「▸ 表で見る」を押すと、数字の表が開きます。言葉の意味はページの一番下の「▸ 用語と計算方法」にあります。</li></ul></details>
+<details class="hx-bar" data-hx="portfolio" open><summary>このページでできること</summary><ul><li>「現在の運用／現一軍の全取引／今までの全取引／バックテスト」で、集計の範囲を切り替えます。</li><li>グラフの「日／週／月／年」で、点の間隔を切り替えます。</li><li>グラフや棒にマウスを当てる（スマホは指でなぞる・触れる）と、その時点の値が出ます。</li><li>「▸ 表で見る」を押すと、数字の表が開きます。言葉の意味はページの一番下の「▸ 用語と計算方法」にあります。</li></ul></details>
 <div class="grid">
 
   <!-- 1段目（12）：結論 -->
@@ -416,8 +416,8 @@ dl.terms dd{margin:0;color:var(--ink2)}
         <span class="label" id="gain-label">損益率</span>
         <div class="seg" role="group" aria-label="集計の範囲">
           <button data-scope="current" aria-pressed="true" id="scope-current">現在の運用</button>
-          <button data-scope="now" aria-pressed="false" id="scope-now">今の顔ぶれ</button>
-          <button data-scope="all" aria-pressed="false">今まで全部</button>
+          <button data-scope="now" aria-pressed="false" id="scope-now">現一軍の全取引</button>
+          <button data-scope="all" aria-pressed="false">今までの全取引</button>
           <button data-scope="bt" aria-pressed="false" id="scope-bt">バックテスト</button>
         </div>
       </div>
@@ -621,11 +621,11 @@ dl.terms dd{margin:0;color:var(--ink2)}
     <summary>用語と計算方法</summary>
     <dl class="terms">
       <dt>損益率（時間加重）</dt><dd>決済ごとに「損益 ÷ その直前の残高」を掛け合わせた値。途中で入金しても数字がふくらまないので、運用そのものの成績を表します。</dd>
-      <dt>ドローダウン</dt><dd>それまでの最高値から、どれだけ減ったか。「今まで全部」は含み損（まだ決済していない取引の損）も 10 分ごとの記録で入れています。小さいほど安定しています。</dd>
+      <dt>ドローダウン</dt><dd>それまでの最高値から、どれだけ減ったか。「今までの全取引」は含み損（まだ決済していない取引の損）も 10 分ごとの記録で入れています。小さいほど安定しています。</dd>
       <dt>勝率</dt><dd>利益で終わった取引の数 ÷ すべての取引の数。勝率が低くても、1 回の利益が損失より大きければ黒字になります。</dd>
       <dt>プロフィットファクター（PF）</dt><dd>利益の合計 ÷ 損失の合計。1.0 で損益ゼロ、大きいほど効率よく稼いでいます。</dd>
       <dt>現在の運用</dt><dd>現在の自動運用が始まってから新規に発注した EA の実取引成績。ドローダウンは決済した損益で測っています。</dd>
-      <dt>今の顔ぶれ</dt><dd>いま稼働中の EA が実際に出した取引だけで計算した成績。入れ替えで外した EA の取引を除くため、後から選び直した数字です。口座が実際に出した成績は「今まで全部」です。こちらのドローダウンは決済した損益だけで測っています。</dd>
+      <dt>現一軍の全取引</dt><dd>いま稼働中の EA が実際に出した取引だけで計算した成績。入れ替えで外した EA の取引を除くため、後から選び直した数字です。口座が実際に出した成績は「今までの全取引」です。こちらのドローダウンは決済した損益だけで測っています。</dd>
       <dt>バックテスト</dt><dd>過去の値動きのデータで EA を動かした検証の成績。実際の取引ではなく、EA を選んだときに使ったのと同じ期間で測っているため、実力より良く見えやすい点に注意してください。</dd>
       <dt>バックテストとの見比べ</dt><dd>実運用の損益を「1 回の損失の目安（R）」で数え直し、バックテストで同じ回数だけ続けて取引したときの結果の広がりと比べたもの。まず同じ回数のバックテストの中央（真ん中の結果）より何 % 上か下かを、次にその中で下から何 % の位置かを示します。帯（5〜95%）の中なら、バックテストどおりの範囲です。</dd>
       <dt>寄与</dt><dd>その通貨ペア（EA）の取引の損益率を足したもの。全体の損益率は掛け算で求めるため、寄与の合計とは少しずれます。</dd>
@@ -702,8 +702,7 @@ var showYen=!!(V&&V.yen);
 function VV(){return D.views.now||D.views.all||{pairs:[],months:[]};}
 /* 2026-12-01 デイトレは停止（ユーザー「デイトレ関連のところをすべて削除」）。ポートフォリオの切り替えは無い */
 if(!D.views.current){$("scope-current").disabled=true;}
-if(D.views.now){$("scope-now").textContent="今の顔ぶれ（"+D.views.now.ea_count+" 本）";}
-else{$("scope-now").disabled=true;}
+if(!D.views.now){$("scope-now").disabled=true;}
 if(!D.views.all){/* まだ決済が無い：実運用の欄は押せず、バックテストを出す */
   $("scope-current").disabled=true;$("scope-now").disabled=true;each("[data-scope='all']",function(b){b.disabled=true;});scope="bt";
   each("[data-scope]",function(b){if(b.disabled)b.title="実運用の決済はまだありません";});
@@ -764,9 +763,9 @@ function renderPortfolio(){
   if(scope==="bt"&&D.bt_pf){renderBT();return;}
   setHeads(LIVE_HEAD);
   V=D.views[scope]||D.views.all;
-  $("gain-label").textContent=scope==="current"?"損益率（現在の運用）":scope==="now"?"損益率":"運用開始からの損益率（口座全体）";
+  $("gain-label").textContent=scope==="current"?"損益率（現在の運用）":scope==="now"?"損益率（現一軍の全取引）":"損益率（今までの全取引）";
   var g=$("gain");g.textContent=pct(V.gain);g.className="hero-num "+cls(V.gain);
-  $("period").textContent=scope==="current"?jdate(V.start)+" から（現在の運用）・"+V.period_days+" 日間":(scope==="now"&&V.start)?jdate(V.start)+" から（今の顔ぶれ）・"+V.period_days+" 日間":jdate(D.start)+" に運用開始・"+D.period_days+" 日間";
+  $("period").textContent=scope==="current"?jdate(V.start)+" から（現在の運用）・"+V.period_days+" 日間":(scope==="now"&&V.start)?jdate(V.start)+" から（現一軍の全取引）・"+V.period_days+" 日間":jdate(D.start)+" から（今までの全取引）・"+D.period_days+" 日間";
   $("scope-note").innerHTML=scope==="current"?"自動運用開始後に新規発注した実取引の成績":scope==="now"
     ?"いま稼働中の EA の取引だけで計算（外した EA を除く）"
     :"10 万円で始めていたら いまは <b>"+yen(100000*(1+V.gain/100))+"</b>（入出金なしの場合）";
