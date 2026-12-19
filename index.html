@@ -385,6 +385,11 @@ dl.terms dd{margin:0;color:var(--ink2)}
   dl.terms{grid-template-columns:1fr;gap:2px}
   dl.terms dd{margin-bottom:6px}
 }
+.hf-preview .chip{font-size:12px;line-height:22px;padding:0 10px}
+.hf-preview ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.hf-preview li{border:1px solid var(--grid);border-radius:8px;padding:7px 0;text-align:center;font-size:14px;font-weight:650;letter-spacing:.04em}
+@media(max-width:760px){.hf-preview ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:350px){.hf-preview ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -505,6 +510,16 @@ dl.terms dd{margin:0;color:var(--ink2)}
       </div>
     </div>
     <div class="hint" role="note"><span class="hint-i" aria-hidden="true">i</span><span><b>EA の名前（青い文字）を押すと詳しい成績が見られます。</b>実運用とバックテスト、バックテストとの見比べ、月別の成績。いま稼働中の EA だけを、非公開の名前の代わりに番号で載せています。</span></div>
+  </section>
+  <section class="card s12 hf-preview" aria-labelledby="hf-heading">
+    <div class="card-h">
+      <h2 id="hf-heading">高頻度取引EA（6本）</h2>
+      <span class="chip">仮想専用・準備中</span>
+      <p class="lead">各通貨ペアに1本ずつ、仮想取引を開始する予定です。実運用の本数・成績・ランキングには含めていません。</p>
+    </div>
+    <ul aria-label="仮想取引の対象通貨ペア">
+      <li>EURJPY</li><li>USDJPY</li><li>GBPJPY</li><li>EURUSD</li><li>GBPUSD</li><li>USDCAD</li>
+    </ul>
   </section>
   <!-- 2段目（12）：通貨ペアのカード（3列）／月別の表 -->
   <div class="s12">
