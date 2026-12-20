@@ -388,7 +388,9 @@ dl.terms dd{margin:0;color:var(--ink2)}
 .hf-preview .chip{font-size:12px;line-height:22px;padding:0 10px}
 .hf-preview ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0 0;padding:0;list-style:none}
 .hf-preview li{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px 8px;border:1px solid var(--grid);border-radius:8px;padding:9px 4px;text-align:center;font-size:14px;font-weight:650;letter-spacing:.04em}
-.hf-preview .hf-badge{background:#155e64;color:white;border-radius:5px;padding:2px 6px;font:700 12px/1.5 "Yu Gothic UI","Meiryo","Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:.03em;white-space:nowrap}
+.hf-preview .ea-number{color:#8b1d62}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .hf-preview .ea-number{color:#ffa9dc}}
+:root[data-theme="dark"] .hf-preview .ea-number{color:#ffa9dc}
 @media(max-width:1040px){.hf-preview li{flex-direction:column}}
 @media(max-width:760px){.hf-preview ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:350px){.hf-preview ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -520,12 +522,12 @@ dl.terms dd{margin:0;color:var(--ink2)}
       <p class="lead">各通貨ペアに1本ずつ、二軍で仮想取引を行っています。実運用の本数・成績・ランキングには含めていません。</p>
     </div>
     <ul aria-label="仮想取引の対象通貨ペア">
-      <li><span>EURJPY</span><span class="hf-badge">高頻度</span></li>
-      <li><span>USDJPY</span><span class="hf-badge">高頻度</span></li>
-      <li><span>GBPJPY</span><span class="hf-badge">高頻度</span></li>
-      <li><span>EURUSD</span><span class="hf-badge">高頻度</span></li>
-      <li><span>GBPUSD</span><span class="hf-badge">高頻度</span></li>
-      <li><span>USDCAD</span><span class="hf-badge">高頻度</span></li>
+      <li><span>EURJPY</span><span class="ea-number">EJ200</span></li>
+      <li><span>USDJPY</span><span class="ea-number">UJ199</span></li>
+      <li><span>GBPJPY</span><span class="ea-number">GJ201</span></li>
+      <li><span>EURUSD</span><span class="ea-number">EU197</span></li>
+      <li><span>GBPUSD</span><span class="ea-number">GU198</span></li>
+      <li><span>USDCAD</span><span class="ea-number">UC202</span></li>
     </ul>
   </section>
   <!-- 2段目（12）：通貨ペアのカード（3列）／月別の表 -->
