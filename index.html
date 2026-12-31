@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>FX 自作EAポートフォリオ 運用実績</title>
-<meta name="description" content="自作の FX 自動売買プログラム（EA）で運用しているリアル口座の実績。現在の運用 +6.5%・現一軍の全取引 +98.5%・今までの全取引 +5.9%（2026-12-19 まで・随時更新）">
+<meta name="description" content="自作EAによるFXの実口座の運用実績です。損益率の推移やドローダウン、通貨ペア別・EA別の成績を掲載しています。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="FX 自作EAポートフォリオ 運用実績">
-<meta property="og:description" content="自作の FX 自動売買プログラム（EA）で運用しているリアル口座の実績。現在の運用 +6.5%・現一軍の全取引 +98.5%・今までの全取引 +5.9%（2026-12-19 まで・随時更新）">
+<meta property="og:description" content="自作EAによるFXの実口座の運用実績です。損益率の推移やドローダウン、通貨ペア別・EA別の成績を掲載しています。">
 <meta property="og:url" content="https://kanzoh.github.io/fx-performance/">
-<meta property="og:image" content="https://kanzoh.github.io/fx-performance/og.png?v=2026-12-18T1344">
+<meta property="og:image" content="https://kanzoh.github.io/fx-performance/og.png?v=portfolio-2">
+<meta property="og:image:alt" content="FX 自作EAポートフォリオの運用実績。損益率の推移、通貨ペア別・EA別の成績を公開しています。">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232a78d6'/%3E%3Cpath d='M12 46 L26 32 L35 39 L52 18' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
@@ -82,7 +83,7 @@ main{padding:16px 0 8px}
 .seg button{appearance:none;border:0;background:transparent;color:var(--ink2);font:inherit;font-weight:700;font-size:12.5px;padding:5px 11px;border-radius:7px;cursor:pointer;white-space:nowrap}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
 .seg button:disabled{opacity:.4;cursor:not-allowed}
-/* 2026-11-20 ユーザー「ボタンの切り替えは見やすいところに大きく」 */
+
 .set-band{display:flex;align-items:center;gap:10px;margin:0 0 12px}
 .set-lbl{font-weight:800;font-size:14px;color:var(--ink);white-space:nowrap}
 .set-sw{display:inline-flex;gap:6px}
@@ -198,7 +199,7 @@ table.heat td.na{color:var(--muted)}
 a.ea-link{color:var(--chip-ink);text-decoration:none;font-weight:800;border-bottom:1px dashed currentColor}
 a.ea-link:hover{border-bottom-style:solid}
 a.ea-link::after{content:"↗";font-family:"Segoe UI Symbol","Segoe UI","Apple Symbols","Noto Sans Symbols",sans-serif;font-size:.9em;font-weight:700;display:inline-block;margin-left:3px}
-/* 2026-11-18 押せる所の説明書き（機能を知らない人向け・公開サンプルと同じ考え方） */
+
 .hx-bar{margin:0 0 12px;padding:9px 14px;border:1.5px solid #93b4e8;border-radius:10px;background:#eef4fd;color:#123a75;font-size:14.5px;line-height:1.65}
 .hx-bar summary{cursor:pointer;font-weight:800;list-style:none}
 .hx-bar summary::-webkit-details-marker{display:none}
@@ -386,14 +387,6 @@ dl.terms dd{margin:0;color:var(--ink2)}
   dl.terms dd{margin-bottom:6px}
 }
 .hf-preview .chip{font-size:12px;line-height:22px;padding:0 10px}
-.hf-preview ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0 0;padding:0;list-style:none}
-.hf-preview li{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px 8px;border:1px solid var(--grid);border-radius:8px;padding:9px 4px;text-align:center;font-size:14px;font-weight:650;letter-spacing:.04em}
-.hf-preview .ea-number{color:#8b1d62}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .hf-preview .ea-number{color:#ffa9dc}}
-:root[data-theme="dark"] .hf-preview .ea-number{color:#ffa9dc}
-@media(max-width:1040px){.hf-preview li{flex-direction:column}}
-@media(max-width:760px){.hf-preview ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:350px){.hf-preview ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -513,22 +506,14 @@ dl.terms dd{margin:0;color:var(--ink2)}
         </select></label>
       </div>
     </div>
-    <div class="hint" role="note"><span class="hint-i" aria-hidden="true">i</span><span><b>EA の名前（青い文字）を押すと詳しい成績が見られます。</b>実運用とバックテスト、バックテストとの見比べ、月別の成績。いま稼働中の EA だけを、非公開の名前の代わりに番号で載せています。</span></div>
+    <div class="hint" role="note"><span class="hint-i" aria-hidden="true">i</span><span><b>EA の名前（青い文字）を押すと詳しい成績が見られます。</b>実運用とバックテスト、バックテストとの見比べ、月別の成績。稼働中の EA を公開番号で表示しています。</span></div>
   </section>
   <section class="card s12 hf-preview" aria-labelledby="hf-heading">
     <div class="card-h">
-      <h2 id="hf-heading">高頻度取引EA（6本）</h2>
-      <span class="chip">二軍・仮想取引中</span>
-      <p class="lead">各通貨ペアに1本ずつ、二軍で仮想取引を行っています。実運用の本数・成績・ランキングには含めていません。</p>
+      <h2 id="hf-heading">高頻度取引EA</h2>
+      <span class="chip">仮想運用中</span>
+      <p class="lead">仮想取引は実運用の本数・成績・ランキングに含めていません。</p>
     </div>
-    <ul aria-label="仮想取引の対象通貨ペア">
-      <li><span>EURJPY</span><span class="ea-number">EJ200</span></li>
-      <li><span>USDJPY</span><span class="ea-number">UJ199</span></li>
-      <li><span>GBPJPY</span><span class="ea-number">GJ201</span></li>
-      <li><span>EURUSD</span><span class="ea-number">EU197</span></li>
-      <li><span>GBPUSD</span><span class="ea-number">GU198</span></li>
-      <li><span>USDCAD</span><span class="ea-number">UC202</span></li>
-    </ul>
   </section>
   <!-- 2段目（12）：通貨ペアのカード（3列）／月別の表 -->
   <div class="s12">
@@ -649,9 +634,9 @@ dl.terms dd{margin:0;color:var(--ink2)}
       <dt>勝率</dt><dd>利益で終わった取引の数 ÷ すべての取引の数。勝率が低くても、1 回の利益が損失より大きければ黒字になります。</dd>
       <dt>プロフィットファクター（PF）</dt><dd>利益の合計 ÷ 損失の合計。1.0 で損益ゼロ、大きいほど効率よく稼いでいます。</dd>
       <dt>現在の運用</dt><dd>現在の自動運用が始まってから新規に発注した EA の実取引成績。ドローダウンは決済した損益で測っています。</dd>
-      <dt>現一軍の全取引</dt><dd>いま稼働中の EA が実際に出した取引だけで計算した成績。入れ替えで外した EA の取引を除くため、後から選び直した数字です。口座が実際に出した成績は「今までの全取引」です。こちらのドローダウンは決済した損益だけで測っています。</dd>
-      <dt>バックテスト</dt><dd>過去の値動きのデータで EA を動かした検証の成績。実際の取引ではなく、EA を選んだときに使ったのと同じ期間で測っているため、実力より良く見えやすい点に注意してください。</dd>
-      <dt>バックテストとの見比べ</dt><dd>実運用の損益を「1 回の損失の目安（R）」で数え直し、バックテストで同じ回数だけ続けて取引したときの結果の広がりと比べたもの。まず同じ回数のバックテストの中央（真ん中の結果）より何 % 上か下かを、次にその中で下から何 % の位置かを示します。帯（5〜95%）の中なら、バックテストどおりの範囲です。</dd>
+      <dt>現一軍の全取引</dt><dd>いま稼働中の EA が実際に出した取引だけで計算した成績。現在は稼働していない EA の取引は含みません。口座全体の実績は「今までの全取引」で確認できます。こちらのドローダウンは決済した損益だけで測っています。</dd>
+      <dt>バックテスト</dt><dd>過去の相場データを使ったシミュレーションです。実際の取引成績とは異なり、将来の成果を保証するものではありません。</dd>
+      <dt>バックテストとの見比べ</dt><dd>同じ取引回数で実運用と過去のシミュレーションを比較します。グラフの帯は過去の結果の分布を示し、将来の予測ではありません。</dd>
       <dt>寄与</dt><dd>その通貨ペア（EA）の取引の損益率を足したもの。全体の損益率は掛け算で求めるため、寄与の合計とは少しずれます。</dd>
     </dl>
   </details>
@@ -664,7 +649,6 @@ dl.terms dd{margin:0;color:var(--ink2)}
 (function(){
   "use strict";
   // 最新の数字を GitHub の API から読む。読めなければ、ページに埋め込んだ数字で描く（メインだけ）
-  // 2026-12-01 デイトレは停止（ユーザー）。ポートフォリオはメインだけ。古い ?set=… の入口もメインを出し、アドレスから外す
   if(/[?&]set=/.test(location.search)){try{history.replaceState(null,"",location.pathname+location.hash);}catch(e){}}
   var API="https://api.github.com/repos/kanzoh/fx-performance/contents/stats.json?ref=live",KEY="fxp_live_main",el=document.getElementById("data"),done=false;
   var cur=JSON.parse(el.textContent);
@@ -700,7 +684,7 @@ function syen(v){return (v>0?"+":v<0?"−":"")+"¥"+Math.abs(Math.round(v)).toLo
 function jdate(s){var p=s.split("-");return +p[0]+"年"+(+p[1])+"月"+(+p[2])+"日";}
 function md(s){var p=s.split("-");return (+p[1])+"/"+(+p[2]);}
 function mlabel(m){var p=m.split("-");return +p[0]+"年"+(+p[1])+"月";}
-function hours(h){if(h===null||h===undefined)return "—";return h<1?(h*60).toFixed(1)+" 分":(h<48?h.toFixed(1)+" 時間":(h/24).toFixed(1)+" 日");}  /* 2026-11-22 スキャ（保有は数分）のため 1 時間未満は分で */
+function hours(h){if(h===null||h===undefined)return "—";return h<1?(h*60).toFixed(1)+" 分":(h<48?h.toFixed(1)+" 時間":(h/24).toFixed(1)+" 日");}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function fmtP(v,dg){return v===null||v===undefined?"—":pct(v,dg);}
 function fmtN(v,dg){return v===null||v===undefined?"—":(+v).toFixed(dg===undefined?2:dg);}
@@ -717,14 +701,14 @@ function pairRank(p){var i=PAIR_ORDER.indexOf(p);return i<0?99:i;}
 function heatBg(v,mx){var a=Math.min(.55,.08+.47*Math.abs(v)/mx);return v>=0?"rgba(42,120,214,"+a.toFixed(2)+")":"rgba(227,73,72,"+a.toFixed(2)+")";}
 
 $("asof").textContent=D.live?D.built.slice(5).replace("-","/")+" 時点・随時更新":jdate(D.asof)+"までの決済・毎日更新";
-if(D.live){var ft=document.querySelector(".foot");if(ft)ft.innerHTML=ft.innerHTML.replace("毎日 1 回、前日までの決済で","決済があったときと EA を入れ替えたときに、その時点までの決済で");}
+if(D.live){var ft=document.querySelector(".foot");if(ft)ft.innerHTML=ft.innerHTML.replace("毎日 1 回、前日までの決済で","その時点までの決済で");}
 $("built").textContent=" 最終更新: "+D.built+"（日本時間）";
 
 /* ================= ポートフォリオ全体 ================= */
 var scope=D.views.current?"current":D.views.now?"now":"all",V=D.views.all;
 var showYen=!!(V&&V.yen);
 function VV(){return D.views.now||D.views.all||{pairs:[],months:[]};}
-/* 2026-12-01 デイトレは停止（ユーザー「デイトレ関連のところをすべて削除」）。ポートフォリオの切り替えは無い */
+
 if(!D.views.current){$("scope-current").disabled=true;}
 if(!D.views.now){$("scope-now").disabled=true;}
 if(!D.views.all){/* まだ決済が無い：実運用の欄は押せず、バックテストを出す */
@@ -747,8 +731,8 @@ function renderBT(){
   $("gain-label").textContent="1 年あたりの損益率（バックテスト・複利）";
   var g=$("gain");g.textContent=pct(st.cagr_pct,1);g.className="hero-num "+cls(st.cagr_pct);
   $("period").textContent=jdate(p0)+" 〜 "+jdate(p1)+"・"+fmtN(st.years,1)+" 年間・今の顔ぶれ "+B.n+" 本・1 回の損失の目安は資金の "+B.risk+"%";
-  $("scope-note").innerHTML="<b>過去の相場で今の顔ぶれを1つの口座で動かした模擬です。実際の取引ではありません。</b>"+
-    "100 万円から始め、利益を次の取引に回す計算（1 注文のロットには業者の上限があり、そこで頭打ち）。EA を選んだのと同じ期間で測っているため、実力より良く見えやすい数字です。";
+  $("scope-note").innerHTML="<b>現在の構成で過去の相場を再現したシミュレーションです。実際の取引ではありません。</b>"+
+    "初期資金 100 万円、取引数量の上限を考慮した複利計算です。将来の成果を保証するものではありません。";
   $("dd").textContent=fmtN(st.max_dd_pct,2)+"%";
   $("dd-d").textContent="最高値からの最大の下げ（決済した損益で測定）";
   $("win").textContent=fmtN(st.win_pct,1)+"%";
@@ -756,7 +740,7 @@ function renderBT(){
   $("n").textContent=(+st.trades).toLocaleString("ja-JP")+" 回";
   $("hold").textContent="年 "+Math.round(st.per_year).toLocaleString("ja-JP")+" 回・1 回の平均保有 "+hours(st.hold_avg_hours);
   setHeads({"growth-h":"損益率の推移（バックテスト）","growth-lead":"100 万円から始めたときの資金の倍率（縦軸は対数目盛）。線にふれると値が出ます。",
-    "status-h":"バックテストの要点","risk-h":"1 回ごとの損益","month-h":"年ごとの成績","month-lead":"その年に資金が何倍になったか（複利・縦軸は対数）。資金が大きくなるとロットの上限で頭打ちになるため、後の年ほど伸びは小さく出ます",
+    "status-h":"バックテストの要点","risk-h":"1 回ごとの損益","month-h":"年ごとの成績","month-lead":"年間の資金倍率（複利・縦軸は対数）。取引数量の上限を考慮しています。",
     "t-month-k":"年","pair-lead":"寄与＝その通貨ペアの取引の損益率の合計（1 回ごとの資金に対する %・単利の目安）"});
   $("status-lead").textContent=p0.slice(0,4)+"〜"+p1.slice(0,4)+" 年";
   $("status-list").innerHTML=
@@ -791,7 +775,7 @@ function renderPortfolio(){
   var g=$("gain");g.textContent=pct(V.gain);g.className="hero-num "+cls(V.gain);
   $("period").textContent=scope==="current"?jdate(V.start)+" から（現在の運用）・"+V.period_days+" 日間":(scope==="now"&&V.start)?jdate(V.start)+" から（現一軍の全取引）・"+V.period_days+" 日間":jdate(D.start)+" から（今までの全取引）・"+D.period_days+" 日間";
   $("scope-note").innerHTML=scope==="current"?"自動運用開始後に新規発注した実取引の成績":scope==="now"
-    ?"いま稼働中の EA の取引だけで計算（外した EA を除く）"
+    ?"いま稼働中の EA の取引だけを集計（口座全体の成績とは異なります）"
     :"10 万円で始めていたら いまは <b>"+yen(100000*(1+V.gain/100))+"</b>（入出金なしの場合）";
   $("dd").textContent=V.maxdd.toFixed(2)+"%";
   $("dd-d").textContent=V.equity_dd?"最高値からの最大の下げ（含み損を含む）":"最高値からの最大の下げ（決済した損益で測定）";
@@ -858,7 +842,7 @@ function spark(r){
   var area="M2,"+z+"L"+pts.split(" ").join("L")+"L"+(W-2)+","+z+"Z";
   return "<svg class='spark' width='"+W+"' height='"+H+"' viewBox='0 0 "+W+" "+H+"' aria-hidden='true'><path d='"+area+"' fill='"+f+"'/><line x1='2' x2='"+(W-2)+"' y1='"+z+"' y2='"+z+"' stroke='var(--axis)' stroke-width='1' stroke-dasharray='2 2'/><polyline points='"+pts+"' fill='none' stroke='"+c+"' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'/></svg>";}
 var eaSort="num",eaView="cards";
-/* 11-26 ユーザー「損益率の方が公開用としてはわかりやすい」：カードは損益率（その取引だけで資金を回したときの増減・複利）。古い数字（ret なし）は寄与で代わりに出す */
+
 function rv(r){return (r&&r.ret!==undefined&&r.ret!==null)?r.ret:(r?r.contrib:0);}
 function drawEA(){
   var cmp={num:function(a,b){return a.id-b.id;},contrib:function(a,b){return rv(b)-rv(a);},n:function(a,b){return b.n-a.n||rv(b)-rv(a);},
@@ -1057,7 +1041,7 @@ function fanChart(host,c){
     var r=svg.getBoundingClientRect(),sx=(ev.clientX-r.left)*W/r.width,i=Math.round((sx-ml)/(W-ml-mr)*N);i=Math.max(0,Math.min(N,i));
     var b=B[i],x=X(i);cross.setAttribute("x1",x);cross.setAttribute("x2",x);cross.setAttribute("opacity",1);
     placeTip(tp,host,x*r.width/W,20,"<div class='t'>"+i+" 回目まで</div>"+(i<P.length?"実運用 <b>"+pct(P[i]*k,2)+"</b><br>":"")+
-      "バックテストの中央 "+pct(b[3]*k,2)+"<br>ほぼ収まる範囲 "+pct(b[1]*k,2)+" 〜 "+pct(b[5]*k,2));});
+      "バックテストの中央 "+pct(b[3]*k,2)+"<br>中央の90% "+pct(b[1]*k,2)+" 〜 "+pct(b[5]*k,2));});
   svg.addEventListener("mouseleave",function(){cross.setAttribute("opacity",0);tp.style.opacity=0;});
 }
 
@@ -1184,16 +1168,16 @@ function renderCompare(r){
   if(!c){v.innerHTML="<span class='badge gray'>比べられません</span><span>この EA のバックテストは公開していません。</span>";$("c-cmp").innerHTML="";$("cmp-legend").innerHTML="";$("cmp-note").textContent="";return;}
   var k=riskNow(r),md=cmpMed(c,k),mt=md?"中央より <b class='"+cls(md.diff)+"'>"+pct(md.diff)+"</b>（同じ "+c.n+" 回のバックテストの中央 "+pct(md.med)+"・実運用 "+pct(md.live)+"）。":"",
     rk=c.rank===null||c.rank===undefined?"":"同じ回数のバックテストの中で下から "+c.rank+"% の位置。",txt={
-    few:["badge gray","判定はまだ","取引がまだ "+c.n+" 回なので判断できません（5 回から判定します）。"+(md?"参考："+mt:"")],
+    few:["badge gray","参考値","取引件数が少ないため、参考値です（"+c.n+" 回）。"+(md?"参考："+mt:"")],
     "in":["badge","範囲内","バックテストどおりの範囲です。"+mt+rk],
     high:["badge","上振れ","バックテストより良い側に外れています。"+mt+rk],
     low:["badge red","下振れ","バックテストより悪い側に外れています。"+mt+rk]}[c.verdict];
   v.innerHTML="<span class='"+txt[0]+"'>"+txt[1]+"</span><span>"+txt[2]+"</span>";
   c.risk_k=k;fanChart($("c-cmp"),c);
   $("cmp-legend").innerHTML="<span><i style='background:var(--ink);height:3px'></i>実運用（"+c.n+" 回・"+pct(c.total_r*k,2)+"）</span>"+
-    "<span><i style='background:var(--up-mid)'></i>よくある範囲（50%）</span><span><i style='background:var(--up-soft)'></i>ほぼ収まる範囲（90%）</span>"+
+    "<span><i style='background:var(--up-mid)'></i>中央の50%</span><span><i style='background:var(--up-soft)'></i>中央の90%</span>"+
     "<span><i style='background:none;border-top:2px dashed var(--up);height:0'></i>中央</span>";
-  $("cmp-note").textContent="実運用の損益を当時の 1 回のリスク%で割って R に直し、バックテストの基準リスク "+k+"% で % に換算（目安）。中央は同じ回数のバックテストの真ん中の結果。帯はバックテストで同じ回数だけ続けて取引した結果のすべての組み合わせから。";
+  $("cmp-note").textContent="同じ取引回数で比較しています。帯は過去の結果の分布、破線は中央値です。比較用の損益率はリスク "+k+"% に換算しています。";
 }
 function renderDetail(){
   var r=null;E.forEach(function(x){if(String(x.id)===String(detailId))r=x;});
@@ -1213,10 +1197,10 @@ function renderDetail(){
   if(detailMode==="bt"){
     var b=r.bt,st=b.stats;
     cav.className="caveat bt";
-    cav.innerHTML="<b>バックテスト（過去データでの検証）。</b>実際の取引ではありません。EA を選んだのと同じ期間で測っているため、実力より良く見えやすい数字です。1 回の損失の目安を資金の "+b.risk+"% として複利で計算。";
+    cav.innerHTML="<b>過去のデータに基づくシミュレーションです。</b>実際の取引とは異なり、将来の成果を保証するものではありません。1 回の損失の目安を資金の "+b.risk+"% として複利で計算。";
     K.innerHTML=kpi("年平均リターン",fmtP(st.cagr_pct,1),"複利で 1 年あたり",cls(st.cagr_pct))+kpi("最大ドローダウン",fmtN(st.max_dd_pct,2)+"%","最高値からの最大の下げ")+
       kpi("プロフィットファクター",fmtN(st.pf),"利益の合計 ÷ 損失の合計")+kpi("取引回数",(+st.trades).toLocaleString("ja-JP")+" 回","年 "+Math.round(st.per_year).toLocaleString("ja-JP")+" 回・"+fmtN(st.years,1)+" 年間");
-    rep=[["期間",b.period?b.period[0]+" 〜 "+b.period[1]:"—"],["データの品質",b.quality||"—"],["1 回の損失の目安","資金の "+b.risk+"%"],
+    rep=[["期間",b.period?b.period[0]+" 〜 "+b.period[1]:"—"],["品質（MT5報告書）",b.quality||"—"],["1 回の損失の目安","資金の "+b.risk+"%"],
       ["取引回数",st.trades+" 回"],["年あたりの取引回数",fmtN(st.per_year,0)+" 回"],["勝率",fmtN(st.win_pct,1)+"%"],
       ["プロフィットファクター",fmtN(st.pf)],["1 回あたりの平均損益",fmtP(st.expected_pct,3)],["累計の損益",bigP(st.net_pct)],
       ["年平均リターン",fmtP(st.cagr_pct,2)],["最大ドローダウン",fmtN(st.max_dd_pct,2)+"%"],["リカバリーファクター",fmtN(st.recovery_factor)],
@@ -1281,8 +1265,8 @@ var RK_METRICS={
   live:[
     {k:"contrib",l:"寄与",d:"その EA の取引の損益率の合計（口座全体への貢献）",get:function(r){return r.n?r.contrib:null;},fmt:function(v){return pct(v);},signed:true},
     {k:"net",l:"損益率",d:"その EA の取引を複利で積んだ値",get:function(r){return r.live?r.live.net_pct:null;},fmt:function(v){return pct(v);},signed:true},
-    {k:"cmpmed",l:"バックテストの中央との差",d:"同じ回数のバックテストの真ん中の結果より、実運用が何 % 上か下か（バックテストの基準リスクで換算）",get:function(r){if(!r.cmp||r.cmp.verdict==="few")return null;var x=cmpMed(r.cmp,riskNow(r));return x?x.diff:null;},fmt:function(v){return "中央より "+pct(v);},signed:true},
-    {k:"cmp",l:"バックテストどおり度",d:"同じ回数のバックテストの中で、下から何 % の位置か（50% が平均的・高いほど上振れ）",get:function(r){return r.cmp&&r.cmp.verdict!=="few"?r.cmp.rank:null;},fmt:function(v){return "下から "+v+"%";},max:100},
+    {k:"cmpmed",l:"バックテストの中央との差",d:"同じ取引回数で比較した実運用とバックテストの中央値の差（リスク換算後）",get:function(r){if(!r.cmp||r.cmp.verdict==="few")return null;var x=cmpMed(r.cmp,riskNow(r));return x?x.diff:null;},fmt:function(v){return "中央より "+pct(v);},signed:true},
+    {k:"cmp",l:"バックテスト内の位置",d:"同じ回数のバックテストの中で、下から何 % の位置か（50% が平均的・高いほど上振れ）",get:function(r){return r.cmp&&r.cmp.verdict!=="few"?r.cmp.rank:null;},fmt:function(v){return "下から "+v+"%";},max:100},
     {k:"pf",l:"PF",d:"利益の合計 ÷ 損失の合計。負けなしは一番上",get:function(r){return !r.n?null:(r.pf===null?(r.win>=100?999:null):r.pf);},fmt:function(v){return v>=999?"負けなし":v.toFixed(2);}},
     {k:"win",l:"勝率",d:"利益で終わった取引の割合",get:function(r){return r.n?r.win:null;},fmt:function(v){return v.toFixed(1)+"%";},max:100},
     {k:"dd",l:"最大ドローダウンの小ささ",d:"最高値からの最大の下げ（決済ベース）。小さいほど上",get:function(r){return r.live?r.live.max_dd_pct:null;},fmt:function(v){return v.toFixed(2)+"%";},low:true,loss:true},
@@ -1371,8 +1355,8 @@ function drawRank(){
     "<ol class='rk-list rk-main'>"+top10.map(function(x,i){return rowHtml(x,i);}).join("")+"</ol>";
   $("rk-rest").innerHTML=rest.length?rest.map(function(x,i){return cellHtml(x,i+10);}).join(""):"<li class='empty' style='padding:12px 2px;color:var(--ink2)'>11 位以下の EA はありません</li>";
   var h=rkHash();if(location.hash!==h)history.replaceState(null,"",h);
-  $("rk-note").textContent=(skipped?"この条件で数字がない EA（取引前・5 回未満など）"+skipped+" 本は載せていません。":"")+
-    (drawPairRank(m),"")+(RK.src==="live"?"実運用は期間が短いので、順位は参考程度に。":"バックテストは EA を選んだのと同じ期間で測った数字です。実運用の順位とは別物として見てください。");
+  $("rk-note").textContent=(skipped?"この条件で集計できない EA "+skipped+" 本は載せていません。":"")+
+    (drawPairRank(m),"")+(RK.src==="live"?"実運用は期間が短いので、順位は参考程度に。":"過去のシミュレーションに基づく順位です。実運用の順位とは異なります。");
 }
 /* 通貨ペアの順位：同じ指標で通貨ペアどうしを比べる（実運用はペアの集計、バックテストはそのペアの EA の平均） */
 var RKP={
